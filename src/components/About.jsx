@@ -16,7 +16,7 @@ export default function About() {
             </p>
           </div>
           <div className="about-image">
-            <img src="public/img/FOTOBASE1_26.jpg" alt="Minimalismo" />
+            <img src="/img/FOTOBASE1_26.jpg" alt="Minimalismo" />
           </div>
         </div>
       </div>
@@ -34,7 +34,7 @@ export default function About() {
             </p>
           </div>
           <div className="about-image">
-            <img src="public/img/IMG_SAM1980.jpg" alt="Ingeniería" />
+            <img src="/img/IMG_SAM1980.jpg" alt="Ingeniería" />
           </div>
         </div>
       </div>
@@ -52,7 +52,7 @@ export default function About() {
             </p>
           </div>
           <div className="about-image">
-            <img src="public/img/Diseño sin título (4).png" alt="Fotografía" />
+            <img src="/img/Diseño sin título (4).png" alt="Fotografía" />
           </div>
         </div>
       </div>
