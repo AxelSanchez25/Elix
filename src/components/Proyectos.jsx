@@ -98,7 +98,7 @@ export default function Proyectos() {
               <h3 className="project-title">JOSE CARLOS<br />HERRERA</h3>
             </div>
             <div className="project-image-box">
-              <img src="public/img/_SAM3878.png" alt="Project 01" />
+              <img src="/img/_SAM3878.png" alt="Project 01" />
             </div>
             <div className="project-footer">
               <p>Minimalist Digital Experience</p>
@@ -113,7 +113,7 @@ export default function Proyectos() {
               <h3 className="project-title">SUSANITA<br />URBAN</h3>
             </div>
             <div className="project-image-box">
-              <img src="public/img/_SAM3746.png" alt="Project 02" />
+              <img src="/img/_SAM3746.png" alt="Project 02" />
             </div>
             <div className="project-footer">
               <p>Premium Identity Design</p>

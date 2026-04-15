@@ -9,10 +9,10 @@ export default function RoshanArcSlider() {
   const containerRef = useRef(null);
 
   const data = [
-    { title: "Obsesión musical", desc: "La música es vida. Siempre la escucho y a veces...", img: "public/img/IMG_7146.JPG" },
-    { title: "Vida nocturna", desc: "Explorando la ciudad bajo las luces de neón.", img: "public/img/FOTOBASE1_52.jpg" },
-    { title: "Vitoria Gasteiz", desc: "Cultura, arquitectura y minimalismo moderno.", img: "public/img/IMG_SAM0817.jpg" },
-    { title: "Street Photo", desc: "Capturando la esencia de lo cotidiano.", img: "public/img/_SAM2363.png" },
+    { title: "Obsesión musical", desc: "La música es vida. Siempre la escucho y a veces...", img: "/img/IMG_7146.JPG" },
+    { title: "Vida nocturna", desc: "Explorando la ciudad bajo las luces de neón.", img: "/img/FOTOBASE1_52.jpg" },
+    { title: "Vitoria Gasteiz", desc: "Cultura, arquitectura y minimalismo moderno.", img: "/img/IMG_SAM0817.jpg" },
+    { title: "Street Photo", desc: "Capturando la esencia de lo cotidiano.", img: "/img/_SAM2363.png" },
   ];
 
   useLayoutEffect(() => {
