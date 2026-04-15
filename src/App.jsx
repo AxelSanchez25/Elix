@@ -10,6 +10,7 @@ import SmoothScroll from './components/SmoothScroll'
 
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import AppleRockstarStack from './components/AppleRockstarStack'
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,6 +68,7 @@ function App() {
       <main className='main-content'>
         <Hero />
         <About />
+        <AppleRockstarStack />  
         <Proyectos />
         <SobreMi />
       </main>

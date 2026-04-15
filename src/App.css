@@ -9,10 +9,11 @@
   border-radius: 50%;
   pointer-events: none;
   z-index: 999999;
-  mix-blend-mode: screen; 
+  mix-blend-mode: screen;
   box-shadow: 0 0 15px #7116d8, 0 0 30px #ff42ef;
   will-change: transform;
-  transform: translate(-50%, -50%); /* Centra el div sobre la punta del mouse */
+  transform: translate(-50%, -50%);
+  /* Centra el div sobre la punta del mouse */
 }
 
 /* El anillo Tech que pulsa */
@@ -34,8 +35,8 @@
   z-index: 2;
   background: #08090C;
   /* El margin-bottom debe ser igual al alto de tu footer */
-  margin-bottom: 80vh; 
-  box-shadow: 0 50px 100px rgba(0,0,0,0.9);
+  margin-bottom: 80vh;
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.9);
 }
 
 /* Brillo ambiental muy suave alrededor */
@@ -52,35 +53,52 @@
 }
 
 @keyframes cursorPulse {
-  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
-  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.2; }
-  100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.2;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;
+  }
 }
 
- /* barra de scroll */
+/* barra de scroll */
 /* 1. El contenedor de la barra (el fondo) */
 ::-webkit-scrollbar {
-  width: 10px; /* Un ancho fino es más elegante que el de serie */
+  width: 10px;
+  /* Un ancho fino es más elegante que el de serie */
 }
 
 /* 2. El fondo de la barrita (Track) */
 ::-webkit-scrollbar-track {
-  background: var(--bg-dark); /* Tu negro profundo */
+  background: var(--bg-dark);
+  /* Tu negro profundo */
 }
 
 /* 3. La parte que se mueve (Thumb) */
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(to right, var(--morado), var(--pink));
   border-radius: 10px;
-  border: 2px solid var(--bg-dark); /* Crea un efecto de separación */
+  border: 2px solid var(--bg-dark);
+  /* Crea un efecto de separación */
   transition: background 0.3s ease;
 }
 
 /* 4. Cuando pasas el ratón o te mueves (Hover) */
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--morado); /* ¡Aquí brilla tu color! */
-  box-shadow: 0 0 10px var(--morado); /* Un pequeño glow tech */
+  background: var(--morado);
+  /* ¡Aquí brilla tu color! */
+  box-shadow: 0 0 10px var(--morado);
+  /* Un pequeño glow tech */
 }
+
 /* ocultar scrollbar */
 /* ::-webkit-scrollbar {
   display: none;
@@ -93,7 +111,8 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  padding: 0; /* Empieza pegado a los bordes */
+  padding: 0;
+  /* Empieza pegado a los bordes */
   z-index: 9999;
   transition: padding 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -104,7 +123,8 @@
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem 5vw;
-  background: rgba(8, 9, 12, 0); /* Empieza transparente */
+  background: rgba(8, 9, 12, 0);
+  /* Empieza transparente */
   backdrop-filter: blur(0px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
@@ -112,17 +132,19 @@
 
 /* --- ESTADO SCROLLED (La Píldora Tech) --- */
 .barra-de-navegacion.is-scrolled {
-  padding-top: 1.5rem; /* Se separa del techo */
+  padding-top: 1.5rem;
+  /* Se separa del techo */
 }
 
 .barra-de-navegacion.is-scrolled .nav-container {
-  width: 90%; /* O un max-width como 1000px */
+  width: 90%;
+  /* O un max-width como 1000px */
   max-width: 1100px;
   border-radius: 100px;
   background: rgba(8, 9, 12, 0.8);
   backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
 }
 
 /* Ajustes de los elementos internos al encogerse */
@@ -180,7 +202,7 @@
   border-radius: 100px;
   transition: all 0.3s ease;
   position: relative;
-  
+
 }
 
 /* Efecto Hover Tech */
@@ -222,7 +244,7 @@
 
 .cta-tech:hover {
   transform: translateY(-1px);
-  box-shadow: 0 10px 20px rgba(255,255,255,0.1);
+  box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
 }
 
 /* Animación cuando haces scroll */
@@ -233,50 +255,252 @@
   box-shadow: 0 10px 30px var(--nav-glow);
 }
 
+/* --- LÓGICA DE VISIBILIDAD --- */
+
+/* Por defecto, ocultamos el menú de móvil */
+.menu-trigger,
+.nav-overlay {
+  display: none;
+
+}
+
+.menu-trigger .menu-text {
+  display: none;
+}
+
+.menu-trigger .burger {
+  display: none;
+}
+
+
+
+/* Cuando la pantalla es menor a 1024px (Móvil y Tablet) */
+@media (max-width: 1024px) {
+
+  /* Ocultamos la barra de escritorio */
+  .barra-de-navegacion {
+    display: none !important;
+  }
+
+  /* Mostramos el menú experiencial */
+  .menu-trigger .menu-text {
+    display: flex;
+    /* Se activa el botón circular */
+  }
+
+  .menu-trigger .burger {
+    display: flex;
+    /* Se activa el botón circular */
+  }
+
+  .nav-overlay {
+    display: flex;
+    /* Se activa el fondo expansivo */
+  }
+
+  /* Desactivar cursor tech en móvil (no hay mouse) */
+  .cursor-glow {
+    display: none;
+  }
+}
+
+/* --- ESTILOS DEL MENÚ MÓVIL (El que te pasé antes) --- */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #08090C;
+  z-index: 150;
+  align-items: center;
+  padding: 0 10%;
+  clip-path: circle(0% at 92% 5%);
+  /* Sale desde el botón */
+  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+.nav-overlay.is-active {
+  clip-path: circle(150% at 92% 5%);
+}
+
+.nav-item a {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 0.9;
+  display: block;
+  margin-bottom: 20px;
+}
+
+.nav-item a:hover {
+  color: #fff;
+  -webkit-text-stroke: 1px #fff;
+}
+
+:root {
+  --cyan: #00f2ff;
+  --magenta: #ff00ff;
+  --yellow: #fff200;
+  --bg-color: #000000;
+  --text-color: #ffffff;
+}
+
+/* Botón Trigger */
+.menu-trigger {
+  position: fixed;
+  top: 32px;
+  right: 32px;
+  z-index: 200;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  mix-blend-mode: difference;
+  /* Esto hace que se vea blanco sobre negro y viceversa */
+}
+
+.menu-text {
+  color: white;
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 300;
+}
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.line {
+  width: 24px;
+  height: 1px;
+  background-color: white;
+  transition: all 0.4s cubic-bezier(0.7, 0, 0.3, 1);
+}
+
+/* Animación Burger */
+.menu-trigger.is-active .line:nth-child(1) {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.menu-trigger.is-active .line:nth-child(2) {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+/* Overlay Pantalla Completa */
+.nav-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-color);
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+  clip-path: circle(0% at 95% 5%);
+  transition: clip-path 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+  visibility: hidden;
+  /* Evita clics accidentales cuando está cerrado */
+}
+
+.nav-overlay.is-active {
+  clip-path: circle(150% at 95% 5%);
+  visibility: visible;
+}
+
+/* Links Estilo Rockstar / Apple */
+.nav-item {
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.nav-item a {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900;
+  color: white;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.4s ease;
+  line-height: 1;
+}
+
+.nav-item a:hover {
+  color: white;
+  -webkit-text-stroke: 1px white;
+  padding-left: 15px;
+}
+
+/* Colores Dinámicos en Hover */
+.nav-item:nth-child(odd) a:hover {
+  color: var(--cyan);
+}
+
+.nav-item:nth-child(even) a:hover {
+  color: var(--magenta);
+}
+
+.nav-footer {
+  position: absolute;
+  bottom: 40px;
+  left: 10%;
+  right: 10%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 20px;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
 /* Efecto de ruido en el fondo (Grainy Texture) */
 .barra-de-navegacion.is-scrolled .nav-container::before {
   content: "";
   position: absolute;
-  top: 0; left: 0; width: 100%; height: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   border-radius: inherit;
   background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-  opacity: 0.05; /* Muy sutil */
+  opacity: 0.05;
+  /* Muy sutil */
   pointer-events: none;
 }
 
 /* hero */
- .section-bienvenida {
-   min-height: 100vh;
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   text-align: center;
-   flex-direction: column;
-   padding: 0 8%;
- }
+.section-bienvenida {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  padding: 0 8%;
+}
 
- .section-bienvenida h1 {
-   font-size: clamp(2.8rem, 6vw, 9rem);
-   font-weight: 700;
-   letter-spacing: -0.04em;
- }
+.section-bienvenida h1 {
+  font-size: clamp(2.8rem, 6vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
 
- .section-bienvenida h1 span {
-   background: linear-gradient(120deg, var(--morado), var(--pink));
-   -webkit-background-clip: text;
-   -webkit-text-fill-color: transparent;
- }
+.section-bienvenida h1 span {
+  background: linear-gradient(120deg, var(--morado), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
- .section-bienvenida p {
-   margin-top: 20px;
-   font-size: 1.2rem;
-   color: var(--text-muted);
-   max-width: 680px;
-   margin-left: auto;
-   margin-right: auto;
- }
+.section-bienvenida p {
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
 
- 
+
 
 
 /* sobre mi */
@@ -292,15 +516,17 @@
 
 .cards-display {
   display: flex;
-  width: max-content; /* Permite que el div se estire horizontalmente */
+  width: max-content;
+  /* Permite que el div se estire horizontalmente */
   height: 100%;
   align-items: center;
   /* El padding-left hace que la primera carta nazca centrada */
-  padding-left: calc(50vw - 175px); 
+  padding-left: calc(50vw - 175px);
   padding-right: calc(50vw - 175px);
   gap: 12vw;
   z-index: 2;
 }
+
 .arc-card {
   width: 350px;
   flex-shrink: 0;
@@ -308,7 +534,8 @@
   flex-direction: column;
   align-items: center;
   transform-origin: 50% 100%;
-  will-change: transform, opacity; /* Optimiza para la GPU */
+  will-change: transform, opacity;
+  /* Optimiza para la GPU */
   /* NO poner transition: transform aquí */
   opacity: 0.3;
 }
@@ -327,11 +554,14 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   position: relative;
   /* El reflejo */
-  -webkit-box-reflect: below 15px linear-gradient(transparent, transparent, rgba(0,0,0,0.2));
+  -webkit-box-reflect: below 15px linear-gradient(transparent, transparent, rgba(0, 0, 0, 0.2));
 }
+
 .arc-card.active .img-container {
-  border: 1px solid rgba(113, 77, 201, 0.4); /* Tu morado de acento */
-  box-shadow: 0 0 50px rgba(113, 77, 201, 0.15); /* Resplandor suave */
+  border: 1px solid rgba(113, 77, 201, 0.4);
+  /* Tu morado de acento */
+  box-shadow: 0 0 50px rgba(113, 77, 201, 0.15);
+  /* Resplandor suave */
 }
 
 .img-container img {
@@ -381,87 +611,88 @@
   pointer-events: none;
   z-index: 1;
 }
+
 /*  */
 
 /* tec */
- .about-container {
-   background-color: #000;
-   /* Fondo negro puro Stark */
-   color: #fff;
- }
+.about-container {
+  background-color: #000;
+  /* Fondo negro puro Stark */
+  color: #fff;
+}
 
- .about-sticky-section {
-   position: sticky;
-   top: 0;
-   height: 100vh;
-   /* Ocupa toda la pantalla */
-   display: flex;
-   align-items: center;
-   justify-content: center;
-   overflow: hidden;
-   background-color: var(--bg-dark);
-   border-top: 1px solid #1a1a1a;
-   /* Línea sutil de separación */
- }
+.about-sticky-section {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  /* Ocupa toda la pantalla */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  border-top: 1px solid #1a1a1a;
+  /* Línea sutil de separación */
+}
 
- .about-content {
-   max-width: 1200px;
-   width: 90%;
-   display: grid;
-   grid-template-columns: 1fr 1fr;
-   gap: 40px;
-   align-items: center;
- }
+.about-content {
+  max-width: 1200px;
+  width: 90%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
 
- .about-text h2 {
-   font-size: clamp(2rem, 5vw, 4rem);
-   font-weight: 800;
-   letter-spacing: -0.04em;
-   margin: 10px 0;
-   text-transform: uppercase;
-   color: var(--text-light);
- }
+.about-text h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
 
- .label {
-   color: #8b5cf6;
-   /* Morado Elixir Púrpura */
-   font-family: monospace;
-   font-size: 0.9rem;
-   letter-spacing: 0.2em;
- }
+.label {
+  color: #8b5cf6;
+  /* Morado Elixir Púrpura */
+  font-family: monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+}
 
- .about-text p {
-   font-size: 1.2rem;
-   color: #a1a1a1;
-   line-height: 1.6;
-   max-width: 450px;
- }
+.about-text p {
+  font-size: 1.2rem;
+  color: #a1a1a1;
+  line-height: 1.6;
+  max-width: 450px;
+}
 
- .about-image img {
-   width: 100%;
-   height: 60vh;
-   object-fit: cover;
-   border-radius: 4px;
-   /* Bordes muy sutiles tipo Apple */
-   filter: grayscale(20%);
-   transition: transform 0.5s ease;
- }
+.about-image img {
+  width: 100%;
+  height: 60vh;
+  object-fit: cover;
+  border-radius: 4px;
+  /* Bordes muy sutiles tipo Apple */
+  filter: grayscale(20%);
+  transition: transform 0.5s ease;
+}
 
- /* Efecto opcional: La imagen se agranda un poco al estar activa */
- .about-sticky-section:hover img {
-   transform: scale(1.02);
- }
+/* Efecto opcional: La imagen se agranda un poco al estar activa */
+.about-sticky-section:hover img {
+  transform: scale(1.02);
+}
 
- @media (max-width: 768px) {
-   .about-content {
-     grid-template-columns: 1fr;
-     text-align: center;
-   }
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
 
-   .about-text p {
-     margin: 0 auto;
-   }
- }
+  .about-text p {
+    margin: 0 auto;
+  }
+}
 
 
 .dark-section {
@@ -470,11 +701,13 @@
   overflow: hidden;
   height: 100vh;
 }
+
 .horizontal-container {
   display: flex;
   height: 100vh;
   will-change: transform;
 }
+
 .project-panel {
   min-width: 100vw;
   height: 100vh;
@@ -485,10 +718,11 @@
   box-sizing: border-box;
 }
 
- /* Tipografía Rockstar: Grande, pegada y con impacto */
- .project-info {
-   align-self: end;
- }
+/* Tipografía Rockstar: Grande, pegada y con impacto */
+.project-info {
+  align-self: end;
+}
+
 .project-category {
   color: var(--morado);
   font-weight: 700;
@@ -497,6 +731,7 @@
   margin-bottom: 1rem;
   display: block;
 }
+
 .project-title {
   font-size: clamp(3rem, 12vw, 10rem);
   font-weight: 900;
@@ -506,7 +741,7 @@
   text-transform: uppercase;
 }
 
- /* Imagen centralizada y cinematográfica */
+/* Imagen centralizada y cinematográfica */
 .project-image-box {
   width: 100%;
   height: 45vh;
@@ -514,15 +749,17 @@
   background: #111;
   margin-top: 2rem;
   /* El secreto del look Apple: border radius sutil pero presente */
-  border-radius: 20px; 
+  border-radius: 20px;
 }
+
 .project-image-box img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   will-change: transform, filter;
 }
- /* Footer del panel: Minimalismo puro */
+
+/* Footer del panel: Minimalismo puro */
 .project-footer {
   display: flex;
   justify-content: space-between;
@@ -530,11 +767,12 @@
   padding-top: 2rem;
 }
 
- .project-footer p {
-   color: var(--text-dim);
-   font-size: 0.9rem;
-   max-width: 250px;
- }
+.project-footer p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  max-width: 250px;
+}
+
 .explore-btn {
   font-weight: 800;
   font-size: 0.8rem;
@@ -545,6 +783,7 @@
   border: 1px solid var(--text-muted);
   transition: all 0.3s ease;
 }
+
 .explore-btn:hover {
   background: var(--text-light);
   color: var(--bg-dark);
@@ -559,7 +798,8 @@
   height: 100px;
   background: white;
   border-radius: 50%;
-  mix-blend-mode: difference; /* Esto lo hace ver MUY pro */
+  mix-blend-mode: difference;
+  /* Esto lo hace ver MUY pro */
   pointer-events: none;
   z-index: 10000;
   display: flex;
@@ -571,7 +811,8 @@
   opacity: 0;
   transform: scale(0);
 }
- /* Barra de progreso sutil */
+
+/* Barra de progreso sutil */
 .progress-bar {
   position: fixed;
   top: 0;
@@ -584,11 +825,14 @@
 /* footer */
 .footer-container {
   position: relative;
-  height: 80vh; /* Altura del footer */
+  height: 80vh;
+  /* Altura del footer */
   background-color: #08090C;
-  z-index: 1; /* Por debajo del contenido principal */
+  z-index: 1;
+  /* Por debajo del contenido principal */
   display: flex;
-  align-items: flex-end; /* El contenido se asienta abajo */
+  align-items: flex-end;
+  /* El contenido se asienta abajo */
   padding: 80px 5%;
 }
 
@@ -598,11 +842,14 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 80vh; /* Altura fija */
-  z-index: 1; /* Valor bajo para estar detrás */
+  height: 80vh;
+  /* Altura fija */
+  z-index: 1;
+  /* Valor bajo para estar detrás */
   display: flex;
   align-items: flex-end;
 }
+
 /*  */
 
 .footer-content {
@@ -615,7 +862,8 @@
 
 /* Estilo Rockstar: Grande y potente */
 .cta-text {
-  font-size: clamp(4rem, 15vw, 12rem); /* Texto que se ajusta a la pantalla */
+  font-size: clamp(4rem, 15vw, 12rem);
+  /* Texto que se ajusta a la pantalla */
   font-weight: 900;
   color: #fff;
   line-height: 0.9;
@@ -624,7 +872,8 @@
 }
 
 .cta-text span {
-  color: #714DC9; /* Tu morado de acento */
+  color: #714DC9;
+  /* Tu morado de acento */
 }
 
 .email-link {
@@ -673,7 +922,8 @@
 
 .link-group a:hover {
   color: #fff;
-  transform: translateX(5px); /* Pequeña interacción */
+  transform: translateX(5px);
+  /* Pequeña interacción */
 }
 
 .footer-info {
@@ -681,29 +931,91 @@
   font-size: 0.75rem;
   color: #444;
 }
+
 .ultima-seccion-antes-del-footer {
   position: relative;
-  z-index: 20000; /* Siempre por encima del footer */
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5); /* Sombra para dar profundidad */
-  margin-bottom: 80vh; /* El mismo alto que tu footer para dejar el hueco */
+  z-index: 20000;
+  /* Siempre por encima del footer */
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  /* Sombra para dar profundidad */
+  margin-bottom: 80vh;
+  /* El mismo alto que tu footer para dejar el hueco */
 }
+
 /* Busca o añade esto en tu App.css */
 
 /* La sección de SobreMi es la última en tu caso */
 .roshan-section {
   position: relative;
-  z-index: 2; /* Mantén esto por encima del footer */
-  margin-bottom: 80vh; /* ¡ESTO ES CLAVE! Crea el hueco para que el footer se vea */
-  box-shadow: 0 50px 100px rgba(0,0,0,0.8); /* Sombra para que parezca que la web flota */
+  z-index: 2;
+  /* Mantén esto por encima del footer */
+  margin-bottom: 80vh;
+  /* ¡ESTO ES CLAVE! Crea el hueco para que el footer se vea */
+  box-shadow: 0 50px 100px rgba(0, 0, 0, 0.8);
+  /* Sombra para que parezca que la web flota */
 }
 
 /* 1. El bloque principal que tapa al footer */
 .main-content {
   position: relative;
-  z-index: 10; /* Un valor alto para estar encima */
-  background: #08090C; /* El mismo color de tu fondo para que no haya saltos */
+  z-index: 10;
+  /* Un valor alto para estar encima */
+  background: #08090C;
+  /* El mismo color de tu fondo para que no haya saltos */
   /* El margen debe ser igual a la altura del footer */
-  margin-bottom: 80vh; 
-  box-shadow: 0 40px 100px rgba(0,0,0,0.9);
+  margin-bottom: 80vh;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.9);
 }
 
+
+/*  */
+.ars-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.ars-panel {
+  position: absolute;
+  /* Todos uno encima de otro */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #000;
+  /* Fondo negro para que no se vea lo de abajo */
+  will-change: transform;
+  /* Optimización para animaciones suaves */
+}
+
+.ars-content {
+  text-align: center;
+  max-width: 80%;
+}
+
+.ars-index {
+  color: #444;
+  font-family: monospace;
+  font-size: 1.5rem;
+}
+
+.ars-title {
+  font-size: clamp(3rem, 15vw, 10rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -5px;
+  line-height: 0.85;
+  margin: 10px 0;
+}
+
+.ars-definition {
+  font-size: 1rem;
+  letter-spacing: 4px;
+  color: #888;
+  font-weight: 300;
+}
