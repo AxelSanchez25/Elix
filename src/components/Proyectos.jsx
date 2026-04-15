@@ -88,6 +88,7 @@ export default function Proyectos() {
       <div ref={cursorRef} className="cursor">DISCOVER</div>
       <div className="progress-bar"></div>
 
+
       <div className="horizontal-wrapper">
         <div ref={containerRef} className="horizontal-container">
           {/* Proyecto 1 */}
