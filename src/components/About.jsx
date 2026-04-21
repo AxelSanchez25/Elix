@@ -2,7 +2,7 @@ import React from 'react'
 
 export default function About() {
   return (
-    <section className="about-container">
+    <section className="about-container" >
       {/* SECCIÓN 1: DISEÑO / APPLE STYLE */}
       <div className="about-sticky-section">
         <div className="about-content">

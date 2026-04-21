@@ -29,16 +29,16 @@ export default function Footer() {
       <div className="footer-content">
         <div className="footer-top">
           <h2 className="cta-text">HABLEMOS<span>.</span></h2>
-          <a href="mailto:tuemail@ejemplo.com" className="email-link">hola@tusitio.com</a>
+          <a href="mailto:sanchezaxel2020@gmail.com" className="email-link">hola@tusitio.com</a>
         </div>
 
         <div className="footer-bottom">
           <div className="footer-links">
             <div className="link-group">
               <h4>SOCIAL</h4>
-              <a href="#">LinkedIn</a>
-              <a href="#">GitHub</a>
-              <a href="#">Instagram</a>
+              <a href="#" target="_blank">LinkedIn</a>
+              <a href="https://github.com/AxelSanchez25" target="_blank">GitHub</a>
+              <a href="https://www.instagram.com/sanchez_axel7?igsh=MWtjbnV5dXR3YnpkZQ%3D%3D&amp;utm_source=qr" target="_blank">Instagram</a>
             </div>
             <div className="link-group">
               <h4>MENU</h4>
@@ -50,7 +50,7 @@ export default function Footer() {
           
           <div className="footer-info">
             <p>© 2026 — HECHO CON PASIÓN</p>
-            <p>LOCALIZACIÓN: TU CIUDAD, MUNDO</p>
+            <p>LOCALIZACIÓN: Vitoria, España</p>
           </div>
         </div>
       </div>

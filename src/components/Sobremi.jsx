@@ -84,7 +84,7 @@ export default function RoshanArcSlider() {
   }, []); // Quitamos activeIndex de aquí para que no reinicie la animación
 
   return (
-    <section ref={sectionRef} className="roshan-section">
+    <section ref={sectionRef} className="roshan-section" id="sobremi">
       <div ref={containerRef} className="cards-display">
         {data.map((item, i) => (
           <div key={i} className="arc-card">

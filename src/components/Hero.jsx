@@ -114,7 +114,7 @@ export default function Hero() {
                 }} 
             />
             
-            <div className='section-bienvenida' style={{ position: 'relative', zIndex: 1 }}>
+            <div className='section-bienvenida' style={{ position: 'relative', zIndex: 1 }} id='index'>
                 <h1 ref={tituloRef}>Diseño, código y propósito<br /><span>Todo en uno</span></h1>
                 <p>
                     <TypewriterText

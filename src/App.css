@@ -158,28 +158,33 @@
 }
 
 /* El Logo Tech */
+/* El Logo Estilo Apple Minimal */
 .logo a {
-  font-size: 1rem;
-  font-weight: 800;
-  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; /* Tipografía Apple */
+  font-size: 1.1rem;
+  font-weight: 700; /* Un poco menos que 800 para que se vea más fino/pro */
+  color: #FFFFFF;
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  text-transform: none; /* Apple no suele usar todo en mayúsculas, SanchezDv se ve más pro */
+  letter-spacing: -0.02em; /* Kerning ajustado como en el diseño de Apple */
   display: flex;
-  align-items: center;
-  cursor: none;
-  gap: 8px;
+  align-items: baseline; /* Alinea el punto con la base del texto */
+  gap: 2px; /* Espacio mínimo entre el texto y el punto */
+  transition: opacity 0.3s ease;
 }
 
+.logo a:hover {
+  opacity: 0.8; /* Efecto sutil de Apple al pasar el ratón */
+}
 
-
-.logo a::before {
+.logo a::after {
   content: '';
-  width: 6px;
-  height: 6px;
-  background: var(--morado);
-  border-radius: 50%;
-  box-shadow: 0 0 10px var(--morado);
+  width: 5px; 
+  height: 5px;
+  background: var(--pink); /* El color rosa de tu paleta que seleccionaste */
+  border-radius: 1px; /* Un toque apenas redondeado, pero casi cuadrado para el look 'tech' */
+  display: inline-block;
+  box-shadow: 0 0 12px rgba(233, 73, 140, 0.4); /* Brillo sutil */
 }
 
 /* Lista de navegación */

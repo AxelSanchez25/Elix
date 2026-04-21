@@ -29,13 +29,13 @@ export default function Navbar() {
           </div>
 
           <ul className="nav-glass">
-            <li><a href="#work">INICIO</a></li>
-            <li><a href="#about">SOBRE MI</a></li>
-            <li><a href="#labs">PROYECTOS</a></li>
+            <li><a href="#index">INICIO</a></li>
+            <li><a href="#sobremi">SOBRE MI</a></li>
+            <li><a href="#projects">PROYECTOS</a></li>
           </ul>
 
           <div className="nav-actions">
-            <a href="#contact" className="cta-tech">CONTACTO</a>
+            <a href="mailto:sanchezaxel2020@gmail.com"  className="cta-tech">CONTACTO</a>
           </div>
         </div>
       </nav>
@@ -56,17 +56,17 @@ export default function Navbar() {
       <nav className={`nav-overlay ${isOpen ? 'is-active' : ''}`}>
         <div className="nav-content">
           <ul className="nav-links">
-            <li className="nav-item"><a href="#inicio" onClick={toggleMenu}>INICIO</a></li>
-            <li className="nav-item"><a href="#work" onClick={toggleMenu}>SOBRE MI</a></li>
-            <li className="nav-item"><a href="#about" onClick={toggleMenu}>PROYECTOS</a></li>
-            <li className="nav-item"><a href="#contact" onClick={toggleMenu}>CONTACTO</a></li>
+            <li className="nav-item"><a href="#index" onClick={toggleMenu}>INICIO</a></li>
+            <li className="nav-item"><a href="#sobremi" onClick={toggleMenu}>SOBRE MI</a></li>
+            <li className="nav-item"><a href="#projects" onClick={toggleMenu}>PROYECTOS</a></li>
+            <li className="nav-item"><a href="mailto:sanchezaxel2020@gmail.com" onClick={toggleMenu}>CONTACTO</a></li>
           </ul>
         </div>
         <div className="nav-footer">
           <div>© 2026 SANCHEZDV</div>
           <div className="nav-socials">
-            <a href="#">LN</a>
-            <a href="#">GH</a>
+            <a href="https://www.instagram.com/sanchez_axel7?igsh=MWtjbnV5dXR3YnpkZQ%3D%3D&amp;utm_source=qr">LN</a>
+            <a href="https://github.com/AxelSanchez25">GH</a>
           </div>
         </div>
       </nav>
